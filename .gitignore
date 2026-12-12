@@ -1,0 +1,23 @@
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Generated synthetic benchmark repositories (contain fake token strings) ---
+# They are recreated from seeds; never commit or push them.
+benchmark/generated/
+
+# --- Local, unredacted or scratch scanner output ---
+# Only redacted reports in results/raw_redacted/ are kept as evidence.
+results/raw_local/
+
+# --- Editor / OS / personal files ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
+.env

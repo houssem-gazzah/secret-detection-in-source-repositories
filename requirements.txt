@@ -1,0 +1,5 @@
+# Direct Python dependencies (versions verified on 2026-12-12 with Python 3.12.3).
+# Install with:  python -m pip install -r requirements.txt
+pandas==3.1.2       # tables and result summaries
+matplotlib==3.11.2  # charts
+pytest==9.2.0       # automated tests
