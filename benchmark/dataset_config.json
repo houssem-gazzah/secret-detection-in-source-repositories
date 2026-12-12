@@ -1,0 +1,15 @@
+{
+  "splits": {
+    "dev": [
+      {"name": "dev_01", "seed": 101},
+      {"name": "dev_02", "seed": 102}
+    ]
+  },
+  "commits_per_repository": 50,
+  "positives_per_category": 4,
+  "history_only_per_positive_category": 2,
+  "negatives_per_category": 5,
+  "git_author_name": "Benchmark Bot",
+  "git_author_email": "bot@example.invalid",
+  "first_commit_timestamp": 1767603600
+}

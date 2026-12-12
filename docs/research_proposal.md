@@ -6,7 +6,7 @@
 | **Topic** | 07 — Secret Detection in Source Repositories (Secure Software and Supply Chain) |
 | **Team** | [Member 1 — name, student no.] · [Member 2 — name, student no.] · [Member 3 — name, student no.] |
 | **Version / date** | Draft v0.3 (simplified, corrected) — 2026-12-12 |
-| **Status** | **Instructor approval: PENDING.** Not yet confirmed as submitted or approved; update this line when it is. No implementation or results yet. |
+| **Status** | **Instructor approval: APPROVED** (confirmed by the student on 2026-12-12, see D-024). No experimental results yet. |
 
 ---
 

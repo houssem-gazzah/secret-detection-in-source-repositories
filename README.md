@@ -3,16 +3,19 @@
 CYS5021 Cybersecurity — Term Project, Topic 07 (Master's).
 Team: [Member 1] · [Member 2] · [Member 3] *(team to complete)*
 
-**Project status:** Phase 02 (environment setup) complete. The environment is
+**Project status:** Phase 03 complete for the **development** split (generator
+and 2 dev repositories). The held-out test repositories are not generated.
+Phase 02 (environment setup) is complete. The environment is
 verified on the team's local Windows computer (Python 3.12.3, Git
 2.48.1.windows.1, Gitleaks 8.30.1 installed with WinGet): environment tests
 **9 passed, 0 failed**. An earlier check in the AI cloud environment gave 6
 passed, 3 failed only because Gitleaks could not be installed there (see
 [docs/environment.md](docs/environment.md)). The project is a local Git
-repository (branch `main`, no commits yet, no remote).
-**Instructor approval of the research plan: pending.** The benchmark
-generator, scanners, evaluation and pre-commit hook are **not implemented
-yet**, and no experiment has been run.
+repository (branch `main`, initial commit made for Phase 02, no remote).
+**Instructor approval of the research plan: obtained** (confirmed by the student
+on 2026-12-12, D-024). The scanners,
+evaluation and pre-commit hook are **not implemented yet**, and no experiment
+has been run.
 
 ## What this project does
 
@@ -47,8 +50,8 @@ secret-detection/
 ├── docs/                  research documents (proposal, threat model, method,
 │                          literature, references, decision log, AI-use log,
 │                          environment)
-├── benchmark/             (later) generator of synthetic repositories + ground truth
-│   └── generated/         (later) generated repositories, ignored by Git
+├── benchmark/             generator of synthetic repositories + ground truth
+│   └── generated/         generated repositories, ignored by Git
 ├── scanners/              (later) regex baseline and Gitleaks runner
 ├── evaluation/            (later) scoring and analysis scripts
 ├── results/               (later) tables, charts, environment record
@@ -90,5 +93,15 @@ python -m pytest tests/test_environment.py -v      # expected: 9 passed
 
 ## Reproduction
 
-The exact commands (generate → scan → score → analyse) will be added here
-once those parts are implemented.
+Generate and check the development dataset (Windows PowerShell, from the
+project root):
+
+```powershell
+.\.venv\Scripts\python.exe benchmark/generate_dataset.py --split dev
+.\.venv\Scripts\python.exe -m pytest tests/test_dataset.py -v
+.\.venv\Scripts\python.exe -m pytest -v          # all tests
+```
+
+Add `--replace` to the first command to rebuild existing repositories. Details:
+[docs/dataset_documentation.md](docs/dataset_documentation.md). The scan, score
+and analyse commands will be added once those parts are implemented.

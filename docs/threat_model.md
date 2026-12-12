@@ -1,7 +1,7 @@
 # Threat Model — Secret Detection in Source Repositories
 
 **Project:** CYS5021 Term Project, Topic 07
-**Document status:** Draft v0.3 (Phase 1, corrected during Phase 02). Instructor approval: **pending**
+**Document status:** Draft v0.3 (Phase 1, corrected during Phase 02). Instructor approval: **obtained** (confirmed by the student on 2026-12-12, D-024)
 **Related documents:** [research_proposal.md](research_proposal.md), [experimental_methodology.md](experimental_methodology.md)
 
 ---
