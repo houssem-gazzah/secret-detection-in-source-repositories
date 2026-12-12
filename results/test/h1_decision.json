@@ -1,0 +1,32 @@
+{
+  "pooled_f1": {
+    "baseline": 0.8,
+    "gitleaks": 0.852112676056338
+  },
+  "per_repository_f1": {
+    "test_01": {
+      "baseline": 0.7901234567901234,
+      "gitleaks": 0.8421052631578947
+    },
+    "test_02": {
+      "baseline": 0.8,
+      "gitleaks": 0.8620689655172413
+    },
+    "test_03": {
+      "baseline": 0.8,
+      "gitleaks": 0.8571428571428571
+    },
+    "test_04": {
+      "baseline": 0.8205128205128205,
+      "gitleaks": 0.8571428571428571
+    },
+    "test_05": {
+      "baseline": 0.7901234567901234,
+      "gitleaks": 0.8421052631578947
+    }
+  },
+  "pooled_higher": true,
+  "repositories_won": 5,
+  "repositories": 5,
+  "h1_supported": true
+}

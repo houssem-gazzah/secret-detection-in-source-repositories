@@ -1,7 +1,7 @@
 # Experimental Methodology — Secret Detection in Source Repositories
 
 **Project:** CYS5021 Term Project, Topic 07
-**Document status:** Draft v0.3 (Phase 1 design, corrected during Phase 02). **Instructor approval: obtained** (confirmed by the student on 2026-12-12, D-024). **No experiment has been run yet. This document contains no results.**
+**Document status:** Draft v0.3 (Phase 1 design, corrected during Phase 02). **Instructor approval: obtained** (confirmed by the student on 2026-12-12, D-024). **This document contains the design only; results of the final run are in `results/test/`.**
 **Related:** [threat_model.md](threat_model.md), [literature_review.md](literature_review.md), [research_proposal.md](research_proposal.md)
 
 Values marked **(proposed)** are fixed in this document before any test data

@@ -3,19 +3,12 @@
 CYS5021 Cybersecurity — Term Project, Topic 07 (Master's).
 Team: [Member 1] · [Member 2] · [Member 3] *(team to complete)*
 
-**Project status:** Phase 04 implemented and checked on the **development**
-split (two scanners and scorer; not yet reviewed or frozen). Phase 03 gave the
-generator and 2 dev repositories. The held-out test repositories are not generated.
-Phase 02 (environment setup) is complete. The environment is
-verified on the team's local Windows computer (Python 3.12.3, Git
-2.48.1.windows.1, Gitleaks 8.30.1 installed with WinGet): environment tests
-**9 passed, 0 failed**. An earlier check in the AI cloud environment gave 6
-passed, 3 failed only because Gitleaks could not be installed there (see
-[docs/environment.md](docs/environment.md)). The project is a local Git
-repository (branch `main`, initial commit made for Phase 02, no remote).
-**Instructor approval of the research plan: obtained** (confirmed by the student
-on 2026-12-12, D-024). The pre-commit hook
-is **not implemented yet**, and the final experiment has **not** been run.
+**Project status:** Phase 05 complete: detectors frozen (`baseline-v1.0`) and
+the final experiment run on the five held-out repositories; results are in
+[`results/test/`](results/test/). Instructor approval obtained (confirmed by the
+student, D-024). The pre-commit hook, final report and presentation are not done.
+Environment: Windows, Python 3.12.3, Git 2.48.1, Gitleaks 8.30.1 (see
+[docs/environment.md](docs/environment.md)).
 
 ## What this project does
 
@@ -115,3 +108,16 @@ Scan and score the development repositories:
 
 See [docs/scanner_documentation.md](docs/scanner_documentation.md). Charts and
 analysis will be added later.
+
+Final experiment (after the freeze tag; the generator refuses without it):
+
+```powershell
+.\.venv\Scripts\python.exe benchmark/generate_dataset.py --split test
+.\.venv\Scripts\python.exe evaluation/validate_split.py --split test
+.\.venv\Scripts\python.exe scanners/regex_scanner.py --split test
+.\.venv\Scripts\python.exe scanners/gitleaks_runner.py --split test
+.\.venv\Scripts\python.exe evaluation/score.py --split test
+.\.venv\Scripts\python.exe evaluation/timing.py --prepare
+.\.venv\Scripts\python.exe evaluation/timing.py --run
+.\.venv\Scripts\python.exe evaluation/analyze.py
+```

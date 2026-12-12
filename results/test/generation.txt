@@ -1,0 +1,3 @@
+Wrote 285 ground-truth rows to <project>\benchmark\ground_truth_test.csv
+Positives: 160   Negatives: 125
+Repositories are in <project>\benchmark\generated

@@ -1,0 +1,3 @@
+Freeze tag baseline-v1.0 = commit 7cf7a75dc4e60def5dc1026ed187f5e4db7fb295
+Before the experiment: 6 frozen files match the tag; Gitleaks 8.30.1, SHA-256 17157E2EE8B76FC8B1D8BEE607A250E34B8A8023C8BC81822D4B5EE4D78FCB7C
+After the experiment:  6 frozen files match the tag; Gitleaks 8.30.1, SHA-256 17157E2EE8B76FC8B1D8BEE607A250E34B8A8023C8BC81822D4B5EE4D78FCB7C

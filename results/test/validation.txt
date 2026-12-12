@@ -1,0 +1,1 @@
+VALID: 285 cases in 5 repositories; positives 160, negatives 125; positives head 80, history_only 80; per positive category 20, per negative class 25; 50 commits, no remotes; regeneration identical

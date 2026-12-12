@@ -1,0 +1,11 @@
+{
+  "os": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz",
+  "physical_cores": 2,
+  "logical_processors": 4,
+  "ram_bytes": 8465231872,
+  "python": "3.12.3",
+  "git": "git version 2.48.1.windows.1",
+  "gitleaks": "8.30.1",
+  "note": "Background load and power settings were not controlled."
+}

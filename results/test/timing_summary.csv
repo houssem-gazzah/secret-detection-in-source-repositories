@@ -1,0 +1,13 @@
+repo_id,detector,median_seconds,min_seconds,max_seconds,findings
+test_01,baseline,0.407,0.385,0.475,62
+test_01,gitleaks,1.239,1.171,1.286,25
+test_02,baseline,0.419,0.368,0.509,61
+test_02,gitleaks,1.273,1.238,1.759,26
+test_03,baseline,0.417,0.387,0.494,60
+test_03,gitleaks,1.233,1.197,1.669,24
+test_04,baseline,0.402,0.393,0.464,58
+test_04,gitleaks,1.232,1.202,1.243,24
+test_05,baseline,0.443,0.381,0.486,61
+test_05,gitleaks,1.296,1.196,1.338,25
+timing_01,baseline,1.701,1.648,1.755,63
+timing_01,gitleaks,2.512,2.454,2.593,25
