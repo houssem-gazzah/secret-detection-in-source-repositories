@@ -88,7 +88,9 @@ generated, so it cannot be tuned on the test data.
   security fixes [gitleaks_repo], so a pinned version stays stable.
 - **Planned command (to be checked against `gitleaks git --help` of the
   installed version):**
-  `gitleaks git <repo> --log-opts="--all" --redact --report-format json --report-path <out.json> --no-banner`.
+  `gitleaks git <repo> --log-opts="--all" --redact --report-format json --report-path <out.json> --no-banner`
+  (the runner also passes `--exit-code 10` and an empty
+  `--gitleaks-ignore-path`; neither changes what is detected, see D-028).
   `--redact` hides the secret values in the report; we only need the
   location (commit, file, line) to score a finding.
   Gitleaks exits with code 1 when it finds leaks; this is expected, not an
@@ -112,9 +114,12 @@ generated, so it cannot be tuned on the test data.
      - one pattern for private-key headers (`-----BEGIN … PRIVATE KEY-----`);
      - one pattern for connection strings with a password
        (`scheme://user:password@host`);
-     - one generic pattern: a keyword such as `password`, `secret`, `token`
-       or `api_key`, followed by `=` or `:` and a quoted value of at least 8
-       characters.
+     - one generic pattern: a name containing a keyword (`password`,
+       `passwd`, `pwd`, `secret`, `token`, `api_key`), followed by `=` or `:`
+       and a value of at least 8 characters. The value may be **quoted** (any
+       file) or **unquoted** (configuration files only: `.env`, `.env.*`,
+       `.yaml`, `.yml`, `.ini`, `.cfg`, `.conf`, `.toml`, `.properties`).
+       Unquoted values end at the first space or quote (D-026, D-030).
   4. **No** entropy check and **no** allowlist. It stays a pure regex detector.
 - **Fairness rule:** the rules are written and tested **only** on the
   development repositories. They are then frozen with the Git tag
@@ -245,9 +250,11 @@ spreading token-like strings.
 4. **Unmatched findings are deduplicated.** Findings from the same detector
    with the same commit, file and overlapping lines count as **one** "other"
    FP.
-5. **Ambiguous matches are flagged, not guessed.** If one finding overlaps
-   two planted items, or overlaps an item only partly, the scorer writes it to
-   a review file (`results/review_ambiguous.csv`). Two team members decide
+5. **Ambiguous matches are flagged, not guessed.** A finding matches an item
+   when its line range lies inside the item's range or contains it (a
+   scanner may report only the BEGIN line of a private key). If one finding
+   overlaps two planted items, or crosses the edge of an item (partly inside,
+   partly outside), the scorer writes it to a review file (`results/review_ambiguous.csv`). Two team members decide
    together and record the decision. The generator design makes this rare.
 6. Outcomes:
 
@@ -265,16 +272,16 @@ spreading token-like strings.
 |--------|---------|---------|
 | Precision | TP / (TP + FP), where FP = lookalike FPs + "other" FPs | Of all alerts, how many are real secrets |
 | Recall | TP / (TP + FN) | Of all fake secrets, how many were found |
-| F1-score | 2 × Precision × Recall / (Precision + Recall) | One number that balances both |
+| F1-score | 2TP / (2TP + FP + FN) | One number that balances precision and recall |
 | False-positive rate (FPR) | FP on lookalikes / (FP on lookalikes + TN) = FP on lookalikes / number of lookalikes | How often harmless lookalikes trigger an alert |
 | Recall per category | Recall computed for P1 … P8 separately | Which kinds of secrets each tool misses |
 | Recall per location | Recall for `head` vs `history_only` | Whether deleted secrets are still found |
 | Scan time | Median of the measured runs, in seconds | How fast each tool is |
 
 - **Zero denominators.** If a detector reports nothing (TP + FP = 0),
-  precision is **undefined** and shown as "n/a", never as 0 or 100%. If
-  precision or recall is undefined, F1 is "n/a". If precision = recall = 0, F1
-  = 0. Recall and FPR always have non-zero denominators by design (every
+  precision is **undefined** and shown as "n/a", never as 0 or 100%. F1 is
+  computed from the counts, so it is 0 in that case if secrets were missed,
+  and "n/a" only when TP = FP = FN = 0 (D-031). Recall and FPR always have non-zero denominators by design (every
   repository contains positives and lookalikes). The scoring code must handle
   these cases explicitly.
 - **Pooled** means we add up TP, FP and FN over all 5 test repositories before

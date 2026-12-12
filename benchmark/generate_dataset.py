@@ -23,6 +23,13 @@ import subprocess
 
 BENCHMARK_DIR = pathlib.Path(__file__).resolve().parent
 CONFIG_PATH = BENCHMARK_DIR / "dataset_config.json"
+PROJECT_ROOT = BENCHMARK_DIR.parent
+
+# Held-out data may only be made once these files are frozen under this Git tag.
+FREEZE_TAG = "baseline-v1.0"
+FROZEN_FILES = ["benchmark/generate_dataset.py", "benchmark/dataset_config.json",
+                "scanners/regex_scanner.py", "scanners/gitleaks_runner.py",
+                "scanners/normalize.py", "evaluation/score.py"]
 
 # A file with this name inside .git/ proves that this script created the folder.
 MARKER = "cys5021_generated"
@@ -357,6 +364,30 @@ def generate_repository(repo, repo_id, seed, split, config):
             for index, i in enumerate(items, start=1)]
 
 
+# ------------------------------------------------------------ freeze gate
+
+def require_freeze():
+    """Stop unless every frozen file equals its version in the freeze tag.
+
+    Line endings are ignored, because Git on Windows may write CRLF.
+    """
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+    env["GIT_NO_REPLACE_OBJECTS"] = "1"
+    changed = []
+    for name in FROZEN_FILES:
+        tagged = subprocess.run(
+            ["git", "-C", str(PROJECT_ROOT), "cat-file", "blob", f"refs/tags/{FREEZE_TAG}:{name}"],
+            capture_output=True, env=env)
+        current = PROJECT_ROOT / name
+        if (tagged.returncode != 0 or not current.is_file()
+                or current.read_bytes().replace(b"\r\n", b"\n")
+                != tagged.stdout.replace(b"\r\n", b"\n")):
+            changed.append(name)
+    if changed:
+        raise SystemExit(f"Held-out data is blocked: tag {FREEZE_TAG} is missing or these files "
+                         f"differ from it: {', '.join(changed)}")
+
+
 # ------------------------------------------------------------ whole split
 
 def remove_generated_repository(repo):
@@ -373,6 +404,8 @@ def remove_generated_repository(repo):
 
 def generate_split(split, output_dir, truth_path, replace=False):
     """Generate all repositories of one split and write the ground-truth CSV."""
+    if split != "dev":
+        require_freeze()   # before anything is created or deleted
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     output_dir = pathlib.Path(output_dir).resolve()
     repositories = config["splits"][split]
@@ -401,8 +434,8 @@ def generate_split(split, output_dir, truth_path, replace=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Generate the synthetic benchmark.")
-    # Only "dev" for now: the held-out test split must wait until the baseline is frozen.
-    parser.add_argument("--split", choices=["dev"], required=True)
+    # "test" is refused by generate_split() until the freeze tag exists.
+    parser.add_argument("--split", choices=["dev", "test"], required=True)
     parser.add_argument("--replace", action="store_true",
                         help="delete and recreate repositories made by this script")
     args = parser.parse_args()

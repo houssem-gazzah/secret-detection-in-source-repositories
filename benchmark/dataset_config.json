@@ -3,6 +3,13 @@
     "dev": [
       {"name": "dev_01", "seed": 101},
       {"name": "dev_02", "seed": 102}
+    ],
+    "test": [
+      {"name": "test_01", "seed": 201},
+      {"name": "test_02", "seed": 202},
+      {"name": "test_03", "seed": 203},
+      {"name": "test_04", "seed": 204},
+      {"name": "test_05", "seed": 205}
     ]
   },
   "commits_per_repository": 50,

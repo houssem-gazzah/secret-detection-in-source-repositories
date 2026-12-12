@@ -1,0 +1,762 @@
+{
+  "label": "DEVELOPMENT ONLY - not evidence for the research hypothesis",
+  "results": {
+    "baseline": {
+      "status": "complete",
+      "ambiguous": [],
+      "raw_findings": 121,
+      "extra_findings_on_matched_items": 26,
+      "pooled": {
+        "TP": 64,
+        "FN": 0,
+        "FP_lookalike": 31,
+        "TN": 19,
+        "FP_other": 0,
+        "precision": 0.6736842105263158,
+        "recall": 1.0,
+        "f1": 0.8050314465408805,
+        "lookalike_fpr": 0.62
+      },
+      "per_repository": {
+        "dev_01": {
+          "TP": 32,
+          "FN": 0,
+          "FP_lookalike": 15,
+          "TN": 10,
+          "FP_other": 0,
+          "precision": 0.6808510638297872,
+          "recall": 1.0,
+          "f1": 0.810126582278481,
+          "lookalike_fpr": 0.6
+        },
+        "dev_02": {
+          "TP": 32,
+          "FN": 0,
+          "FP_lookalike": 16,
+          "TN": 9,
+          "FP_other": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "lookalike_fpr": 0.64
+        }
+      },
+      "recall_per_category": {
+        "P1": {
+          "detected": 8,
+          "total": 8
+        },
+        "P2": {
+          "detected": 8,
+          "total": 8
+        },
+        "P3": {
+          "detected": 8,
+          "total": 8
+        },
+        "P4": {
+          "detected": 8,
+          "total": 8
+        },
+        "P5": {
+          "detected": 8,
+          "total": 8
+        },
+        "P6": {
+          "detected": 8,
+          "total": 8
+        },
+        "P7": {
+          "detected": 8,
+          "total": 8
+        },
+        "P8": {
+          "detected": 8,
+          "total": 8
+        }
+      },
+      "fpr_per_category": {
+        "N1": {
+          "reported": 10,
+          "total": 10
+        },
+        "N2": {
+          "reported": 4,
+          "total": 10
+        },
+        "N3": {
+          "reported": 0,
+          "total": 10
+        },
+        "N4": {
+          "reported": 10,
+          "total": 10
+        },
+        "N5": {
+          "reported": 7,
+          "total": 10
+        }
+      },
+      "recall_per_location": {
+        "head": {
+          "detected": 32,
+          "total": 32
+        },
+        "history_only": {
+          "detected": 32,
+          "total": 32
+        }
+      },
+      "errors": [
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-001",
+          "repo_id": "dev_01",
+          "category": "N5",
+          "commit_sha": "9e9cd7306b6629fe30e70dd5f59ecc716ca51c65",
+          "file_path": "tests/test_metrics_client.py",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-007",
+          "repo_id": "dev_01",
+          "category": "N1",
+          "commit_sha": "fb6e979fd2f9fafca8d27f5824cf05f3a72ba836",
+          "file_path": "config/billing_worker.yaml",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-009",
+          "repo_id": "dev_01",
+          "category": "N1",
+          "commit_sha": "02aed96335547030de36e4cd8404dd0c40526e6d",
+          "file_path": "src/queue_runtime.py",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-017",
+          "repo_id": "dev_01",
+          "category": "N4",
+          "commit_sha": "8bfca8f38661eb05bbf49db35b4d5127f2b32d15",
+          "file_path": "config/gateway_options.yaml",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-aws-access-key-id"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-020",
+          "repo_id": "dev_01",
+          "category": "N1",
+          "commit_sha": "e4f809e6a936f1a47625af59425154c756cf1b42",
+          "file_path": "config/auth_runtime.yaml",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-024",
+          "repo_id": "dev_01",
+          "category": "N2",
+          "commit_sha": "328afc760bd97afcb2e7747c25785680d957a2ce",
+          "file_path": "config/queue_defaults.env",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-030",
+          "repo_id": "dev_01",
+          "category": "N5",
+          "commit_sha": "0701779b8f09440376affa77158a874df2bf0d41",
+          "file_path": "tests/test_auth_settings.py",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-032",
+          "repo_id": "dev_01",
+          "category": "N1",
+          "commit_sha": "b1face1a2bbe693928ad01361004d2a4fc7d2297",
+          "file_path": "src/search_service.py",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-038",
+          "repo_id": "dev_01",
+          "category": "N5",
+          "commit_sha": "741681a4dff58947f25524babac3024d40f5d864",
+          "file_path": "tests/test_gateway_service.py",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-044",
+          "repo_id": "dev_01",
+          "category": "N4",
+          "commit_sha": "1fecc76ead19b5b96b7afa821ddf65b990fcf5a0",
+          "file_path": "src/auth_defaults.py",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment baseline-github-token"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-051",
+          "repo_id": "dev_01",
+          "category": "N1",
+          "commit_sha": "62aeab6a10e53fe54c096edd53d0e3e1784568d5",
+          "file_path": "config/mailer_worker.json",
+          "line_start": 3,
+          "line_end": 3,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-054",
+          "repo_id": "dev_01",
+          "category": "N2",
+          "commit_sha": "0dea0a9425d8622daee164516e2e019369699438",
+          "file_path": "config/reports_runtime.ini",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-055",
+          "repo_id": "dev_01",
+          "category": "N4",
+          "commit_sha": "0dea0a9425d8622daee164516e2e019369699438",
+          "file_path": "src/billing_setup.py",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-056",
+          "repo_id": "dev_01",
+          "category": "N4",
+          "commit_sha": "0dea0a9425d8622daee164516e2e019369699438",
+          "file_path": "src/metrics_service.py",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-aws-access-key-id"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-057",
+          "repo_id": "dev_01",
+          "category": "N4",
+          "commit_sha": "f874b53cf6b35c230b34aafbc628f5d9c16a4ada",
+          "file_path": "config/queue_worker.ini",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-connection-string"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-002",
+          "repo_id": "dev_02",
+          "category": "N1",
+          "commit_sha": "7b53730beeb2f41a57f3463217f154657a466d91",
+          "file_path": "config/reports_runtime.yaml",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-003",
+          "repo_id": "dev_02",
+          "category": "N4",
+          "commit_sha": "7b53730beeb2f41a57f3463217f154657a466d91",
+          "file_path": "config/reports_settings.yaml",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment baseline-github-token"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-008",
+          "repo_id": "dev_02",
+          "category": "N1",
+          "commit_sha": "9adccae3d05e1fdda9ffc84f84e618b422da7e80",
+          "file_path": "config/mailer_setup.json",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-010",
+          "repo_id": "dev_02",
+          "category": "N2",
+          "commit_sha": "557947789c719552e94049d09aa3d9ab10b5c10e",
+          "file_path": "config/gateway_settings.ini",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-016",
+          "repo_id": "dev_02",
+          "category": "N1",
+          "commit_sha": "737de0371bec5db01e1d7414d063f138f523c7a6",
+          "file_path": "config/storage_settings.yaml",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-027",
+          "repo_id": "dev_02",
+          "category": "N1",
+          "commit_sha": "ebd53833ddf41268105a91389827489175a731b7",
+          "file_path": "src/mailer_options.py",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-028",
+          "repo_id": "dev_02",
+          "category": "N5",
+          "commit_sha": "ebd53833ddf41268105a91389827489175a731b7",
+          "file_path": "tests/test_catalog_client.py",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-033",
+          "repo_id": "dev_02",
+          "category": "N4",
+          "commit_sha": "d9eac4354ae6313507ee331cf7c1c7c7267e7b47",
+          "file_path": "config/mailer_client.json",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-aws-access-key-id"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-035",
+          "repo_id": "dev_02",
+          "category": "N4",
+          "commit_sha": "78e4d06cc34de28a004495b8f6b7c06239f36ecf",
+          "file_path": "config/storage_runtime.ini",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-042",
+          "repo_id": "dev_02",
+          "category": "N4",
+          "commit_sha": "42159869997f2b37c152ae8c6a6f01a7d6d72e8e",
+          "file_path": "config/reports_setup.ini",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-044",
+          "repo_id": "dev_02",
+          "category": "N5",
+          "commit_sha": "b674205e99daf8080235d59723ad2b454483f71e",
+          "file_path": "tests/test_billing_worker.py",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-045",
+          "repo_id": "dev_02",
+          "category": "N2",
+          "commit_sha": "c2745973493f5572563fb407e6c9b284c2965ba7",
+          "file_path": "config/auth_defaults.ini",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-046",
+          "repo_id": "dev_02",
+          "category": "N5",
+          "commit_sha": "c2745973493f5572563fb407e6c9b284c2965ba7",
+          "file_path": "tests/test_scheduler_options.py",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-053",
+          "repo_id": "dev_02",
+          "category": "N5",
+          "commit_sha": "1c052fa516505ffc7faf03a68506e9e630151909",
+          "file_path": "tests/test_billing_settings.py",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-054",
+          "repo_id": "dev_02",
+          "category": "N1",
+          "commit_sha": "4d37d58f2c13aea1147c4f5b2c59fe72314d91bb",
+          "file_path": "src/catalog_setup.py",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": "baseline-generic-assignment"
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-056",
+          "repo_id": "dev_02",
+          "category": "N4",
+          "commit_sha": "76986832afdd745eaf899e3fec9ad2bccfb7300e",
+          "file_path": "config/mailer_service.ini",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": "baseline-aws-access-key-id"
+        }
+      ]
+    },
+    "gitleaks": {
+      "status": "complete",
+      "ambiguous": [],
+      "raw_findings": 50,
+      "extra_findings_on_matched_items": 0,
+      "pooled": {
+        "TP": 48,
+        "FN": 16,
+        "FP_lookalike": 2,
+        "TN": 48,
+        "FP_other": 0,
+        "precision": 0.96,
+        "recall": 0.75,
+        "f1": 0.8421052631578947,
+        "lookalike_fpr": 0.04
+      },
+      "per_repository": {
+        "dev_01": {
+          "TP": 24,
+          "FN": 8,
+          "FP_lookalike": 1,
+          "TN": 24,
+          "FP_other": 0,
+          "precision": 0.96,
+          "recall": 0.75,
+          "f1": 0.8421052631578947,
+          "lookalike_fpr": 0.04
+        },
+        "dev_02": {
+          "TP": 24,
+          "FN": 8,
+          "FP_lookalike": 1,
+          "TN": 24,
+          "FP_other": 0,
+          "precision": 0.96,
+          "recall": 0.75,
+          "f1": 0.8421052631578947,
+          "lookalike_fpr": 0.04
+        }
+      },
+      "recall_per_category": {
+        "P1": {
+          "detected": 8,
+          "total": 8
+        },
+        "P2": {
+          "detected": 8,
+          "total": 8
+        },
+        "P3": {
+          "detected": 8,
+          "total": 8
+        },
+        "P4": {
+          "detected": 8,
+          "total": 8
+        },
+        "P5": {
+          "detected": 8,
+          "total": 8
+        },
+        "P6": {
+          "detected": 0,
+          "total": 8
+        },
+        "P7": {
+          "detected": 0,
+          "total": 8
+        },
+        "P8": {
+          "detected": 8,
+          "total": 8
+        }
+      },
+      "fpr_per_category": {
+        "N1": {
+          "reported": 0,
+          "total": 10
+        },
+        "N2": {
+          "reported": 0,
+          "total": 10
+        },
+        "N3": {
+          "reported": 0,
+          "total": 10
+        },
+        "N4": {
+          "reported": 2,
+          "total": 10
+        },
+        "N5": {
+          "reported": 0,
+          "total": 10
+        }
+      },
+      "recall_per_location": {
+        "head": {
+          "detected": 24,
+          "total": 32
+        },
+        "history_only": {
+          "detected": 24,
+          "total": 32
+        }
+      },
+      "errors": [
+        {
+          "error": "FN",
+          "item_id": "dev_01-004",
+          "repo_id": "dev_01",
+          "category": "P7",
+          "commit_sha": "1043098e663c0e9142842556ad186d32f0662b47",
+          "file_path": "config/gateway_setup.yaml",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_01-006",
+          "repo_id": "dev_01",
+          "category": "P7",
+          "commit_sha": "1043098e663c0e9142842556ad186d32f0662b47",
+          "file_path": "src/mailer_setup.py",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_01-008",
+          "repo_id": "dev_01",
+          "category": "P6",
+          "commit_sha": "f1f902082fbe53c00f0ab6bacc32f5b19a70b989",
+          "file_path": "src/metrics_defaults.py",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_01-013",
+          "repo_id": "dev_01",
+          "category": "P6",
+          "commit_sha": "589666a12f110bd40f1bb21ca872323fb71ed138",
+          "file_path": "config/gateway_settings.env",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_01-031",
+          "repo_id": "dev_01",
+          "category": "P6",
+          "commit_sha": "b1face1a2bbe693928ad01361004d2a4fc7d2297",
+          "file_path": "config/billing_service.env",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_01-034",
+          "repo_id": "dev_01",
+          "category": "P7",
+          "commit_sha": "a30ac4d5ed8c8989f500be1864c2a247b561fb53",
+          "file_path": "config/storage_client.yaml",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": ""
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_01-044",
+          "repo_id": "dev_01",
+          "category": "N4",
+          "commit_sha": "1fecc76ead19b5b96b7afa821ddf65b990fcf5a0",
+          "file_path": "src/auth_defaults.py",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "github-oauth"
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_01-046",
+          "repo_id": "dev_01",
+          "category": "P7",
+          "commit_sha": "c18cbbcb661b0ad476d5d21b1ecf730025c932b3",
+          "file_path": "config/catalog_defaults.json",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_01-047",
+          "repo_id": "dev_01",
+          "category": "P6",
+          "commit_sha": "c18cbbcb661b0ad476d5d21b1ecf730025c932b3",
+          "file_path": "config/storage_setup.yaml",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": ""
+        },
+        {
+          "error": "FP_lookalike",
+          "item_id": "dev_02-003",
+          "repo_id": "dev_02",
+          "category": "N4",
+          "commit_sha": "7b53730beeb2f41a57f3463217f154657a466d91",
+          "file_path": "config/reports_settings.yaml",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": "github-oauth"
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-005",
+          "repo_id": "dev_02",
+          "category": "P7",
+          "commit_sha": "a6026dd5d7615386f1fdfe8706fe77a169e9b431",
+          "file_path": "src/billing_options.js",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-009",
+          "repo_id": "dev_02",
+          "category": "P7",
+          "commit_sha": "9adccae3d05e1fdda9ffc84f84e618b422da7e80",
+          "file_path": "config/search_settings.ini",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-022",
+          "repo_id": "dev_02",
+          "category": "P6",
+          "commit_sha": "c1aa4417142cdef7d421fbee8f3b55200e3cdb44",
+          "file_path": "config/catalog_settings.ini",
+          "line_start": 7,
+          "line_end": 7,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-025",
+          "repo_id": "dev_02",
+          "category": "P7",
+          "commit_sha": "1580d5a1167131e3a618ad7bd43c72c9158fe2fc",
+          "file_path": "src/auth_setup.py",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-029",
+          "repo_id": "dev_02",
+          "category": "P6",
+          "commit_sha": "acc56daac47c3a6d168612b8f7b4ec24926f5ad8",
+          "file_path": "config/mailer_worker.json",
+          "line_start": 5,
+          "line_end": 5,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-031",
+          "repo_id": "dev_02",
+          "category": "P6",
+          "commit_sha": "02b1aede48d39a6586849946e59118287fc23562",
+          "file_path": "src/metrics_client.js",
+          "line_start": 6,
+          "line_end": 6,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-038",
+          "repo_id": "dev_02",
+          "category": "P7",
+          "commit_sha": "dcb4aa0ef8b10e23c931f51bd263153e70fa96aa",
+          "file_path": "config/export_defaults.json",
+          "line_start": 3,
+          "line_end": 3,
+          "rule_ids": ""
+        },
+        {
+          "error": "FN",
+          "item_id": "dev_02-048",
+          "repo_id": "dev_02",
+          "category": "P6",
+          "commit_sha": "1f333077b778d826af8f8b719c2d364e14d26089",
+          "file_path": "src/queue_settings.js",
+          "line_start": 4,
+          "line_end": 4,
+          "rule_ids": ""
+        }
+      ]
+    }
+  }
+}

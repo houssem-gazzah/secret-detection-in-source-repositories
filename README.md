@@ -3,8 +3,9 @@
 CYS5021 Cybersecurity — Term Project, Topic 07 (Master's).
 Team: [Member 1] · [Member 2] · [Member 3] *(team to complete)*
 
-**Project status:** Phase 03 complete for the **development** split (generator
-and 2 dev repositories). The held-out test repositories are not generated.
+**Project status:** Phase 04 implemented and checked on the **development**
+split (two scanners and scorer; not yet reviewed or frozen). Phase 03 gave the
+generator and 2 dev repositories. The held-out test repositories are not generated.
 Phase 02 (environment setup) is complete. The environment is
 verified on the team's local Windows computer (Python 3.12.3, Git
 2.48.1.windows.1, Gitleaks 8.30.1 installed with WinGet): environment tests
@@ -13,9 +14,8 @@ passed, 3 failed only because Gitleaks could not be installed there (see
 [docs/environment.md](docs/environment.md)). The project is a local Git
 repository (branch `main`, initial commit made for Phase 02, no remote).
 **Instructor approval of the research plan: obtained** (confirmed by the student
-on 2026-12-12, D-024). The scanners,
-evaluation and pre-commit hook are **not implemented yet**, and no experiment
-has been run.
+on 2026-12-12, D-024). The pre-commit hook
+is **not implemented yet**, and the final experiment has **not** been run.
 
 ## What this project does
 
@@ -52,8 +52,8 @@ secret-detection/
 │                          environment)
 ├── benchmark/             generator of synthetic repositories + ground truth
 │   └── generated/         generated repositories, ignored by Git
-├── scanners/              (later) regex baseline and Gitleaks runner
-├── evaluation/            (later) scoring and analysis scripts
+├── scanners/              regex baseline, Gitleaks runner, common finding format
+├── evaluation/            scoring script (analysis charts: later)
 ├── results/               (later) tables, charts, environment record
 │   ├── raw_redacted/      (later) redacted scanner reports, kept as evidence
 │   └── raw_local/         (later) scratch output, ignored by Git
@@ -103,5 +103,15 @@ project root):
 ```
 
 Add `--replace` to the first command to rebuild existing repositories. Details:
-[docs/dataset_documentation.md](docs/dataset_documentation.md). The scan, score
-and analyse commands will be added once those parts are implemented.
+[docs/dataset_documentation.md](docs/dataset_documentation.md). 
+
+Scan and score the development repositories:
+
+```powershell
+.\.venv\Scripts\python.exe scanners/regex_scanner.py --split dev
+.\.venv\Scripts\python.exe scanners/gitleaks_runner.py --split dev
+.\.venv\Scripts\python.exe evaluation/score.py --split dev
+```
+
+See [docs/scanner_documentation.md](docs/scanner_documentation.md). Charts and
+analysis will be added later.

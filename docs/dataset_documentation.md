@@ -6,8 +6,10 @@ Answer sheet: [`benchmark/ground_truth_dev.csv`](../benchmark/ground_truth_dev.c
 Test evidence: [`results/dev_validation_summary.md`](../results/dev_validation_summary.md)
 
 **All secrets in this benchmark are fake.** They are random characters in a
-public format, never issued by any provider. **No scanner has been run on the
-dataset, and the held-out test repositories have not been generated.**
+public format, never issued by any provider. The dataset was built
+before any scanner existed (development results: see
+[scanner_documentation.md](scanner_documentation.md)). **The held-out test
+repositories have not been generated.**
 
 ## 1. The idea in plain words
 
@@ -184,8 +186,7 @@ that the saved CSV and local repositories match a fresh generation.
   without `import os`.
 - **Repeatability was checked on one computer only** (Windows, Python 3.12.3,
   Git 2.48.1). A different Python version might make different random choices.
-- **Quoting (open decision, see D-026).** Unquoted values are normal in YAML,
+- **Quoting (resolved, D-026).** Unquoted values are normal in YAML,
   `.env` and INI files. In the dev data 3 of 8 P7 and 6 of 8 P8 values are
-  unquoted. The baseline described in methodology §3.2 has a generic rule that
-  requires a *quoted* value, so as described it would miss those. The team
-  must decide **before** writing the baseline.
+  unquoted. The baseline's generic rule therefore accepts unquoted values
+  in configuration files (decided before any scanner run).
