@@ -6,7 +6,10 @@ Team: [Member 1] · [Member 2] · [Member 3] *(team to complete)*
 **Project status:** Phase 05 complete: detectors frozen (`baseline-v1.0`) and
 the final experiment run on the five held-out repositories; results are in
 [`results/test/`](results/test/). Instructor approval obtained (confirmed by the
-student, D-024). The pre-commit hook, final report and presentation are not done.
+student, D-024). Phase 06 added the error analysis
+([`results/error_analysis/`](results/error_analysis/summary.md)) and a
+pre-commit hook ([`prevention/`](prevention/README.md)). The final report and
+presentation are not done.
 Environment: Windows, Python 3.12.3, Git 2.48.1, Gitleaks 8.30.1 (see
 [docs/environment.md](docs/environment.md)).
 

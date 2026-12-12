@@ -1,0 +1,15 @@
+case,label,file_type,commit_created,outcome
+P1,positive,ini,no,blocked
+P2,positive,json,no,blocked
+P3,positive,py,no,blocked
+P4,positive,env,no,blocked
+P5,positive,pem,no,blocked
+P6,positive,env,yes,allowed
+P7,positive,ini,yes,allowed
+P8,positive,env,no,blocked
+N1,negative,ini,yes,allowed
+N2,negative,yaml,yes,allowed
+N3,negative,env,yes,allowed
+N4,negative,yaml,yes,allowed
+N5,negative,py,yes,allowed
+clean,clean,txt,yes,allowed

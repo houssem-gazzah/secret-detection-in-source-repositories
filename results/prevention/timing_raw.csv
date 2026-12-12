@@ -1,0 +1,13 @@
+variant,run,kind,seconds
+without_hook,0,warmup,0.098682
+with_hook,0,warmup,2.220616
+without_hook,1,measured,0.097854
+with_hook,1,measured,2.031525
+without_hook,2,measured,0.100941
+with_hook,2,measured,2.096124
+without_hook,3,measured,0.094479
+with_hook,3,measured,2.033674
+without_hook,4,measured,0.091188
+with_hook,4,measured,2.061499
+without_hook,5,measured,0.092303
+with_hook,5,measured,1.956608

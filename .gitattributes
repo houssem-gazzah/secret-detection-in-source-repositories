@@ -1,0 +1,2 @@
+# The hook is run by sh and must keep LF line endings on Windows.
+prevention/pre-commit text eol=lf

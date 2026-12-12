@@ -1,0 +1,25 @@
+#!/bin/sh
+# Block a commit unless Gitleaks 8.30.1, with its default rules, scans the
+# STAGED changes successfully and finds nothing. Any failure also blocks.
+
+block() { echo "pre-commit: $1. Commit blocked." >&2; exit 1; }
+
+# Settings that would replace the default configuration.
+unset GITLEAKS_CONFIG GITLEAKS_CONFIG_TOML
+
+command -v gitleaks >/dev/null 2>&1 || block "Gitleaks was not found"
+[ "$(gitleaks version | tr -d '\r')" = "8.30.1" ] || block "Gitleaks 8.30.1 is required"
+root=$(git rev-parse --show-toplevel) || block "not a Git repository"
+for file in .gitleaks.toml .gitleaksignore; do
+    [ -e "$root/$file" ] && block "$file would change the default configuration"
+done
+
+# Exit code 10 means "secret found", so it cannot be confused with an error.
+log=$(gitleaks git --pre-commit --staged --redact --no-banner --no-color --exit-code 10 "$root" 2>&1)
+code=$?
+case $code in
+    0)  case $log in *" ERR "*|*" FTL "*) block "the scan reported an error" ;; esac ;;
+    10) block "Gitleaks found a possible secret in the staged changes" ;;
+    *)  block "Gitleaks failed (exit code $code)" ;;
+esac
+exit 0
