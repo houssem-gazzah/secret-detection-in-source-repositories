@@ -21,3 +21,9 @@ results/raw_local/
 Thumbs.db
 *.log
 .env
+
+# Local development tools
+/TokenEconomizer/
+/tokeneconomizer/
+/.claude/
+/CLAUDE.md
